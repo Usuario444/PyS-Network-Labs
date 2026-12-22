@@ -1,0 +1,42 @@
+enable
+configure terminal
+hostname SW2-DIST
+!
+vlan 10
+ name VENTAS
+vlan 20
+ name SOPORTE
+vlan 30
+ name ADMIN
+exit
+!
+interface range g0/1 - 2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ channel-group 1 mode active
+ no shutdown
+!
+interface port-channel 1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+!
+interface g0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+!
+interface g1/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 30 root primary
+spanning-tree vlan 10,20 root secondary
+!
+end
+write memory

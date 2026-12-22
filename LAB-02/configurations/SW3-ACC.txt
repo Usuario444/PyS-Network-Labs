@@ -1,0 +1,40 @@
+enable
+configure terminal
+hostname SW3-ACC
+!
+vlan 10
+ name VENTAS
+vlan 20
+ name SOPORTE
+vlan 30
+ name ADMIN
+exit
+!
+interface g0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+!
+interface g0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+!
+interface g0/2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+!
+interface g0/3
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+!
+spanning-tree mode rapid-pvst
+!
+end
+write memory
